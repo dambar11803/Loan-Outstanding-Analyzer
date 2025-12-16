@@ -1,0 +1,266 @@
+/* Base styles */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa;
+    margin: 0;
+    padding: 0;
+    color: #333;
+     
+   }
+
+
+/* Base style for 'no clients' notification bars */
+.no-bad-clients, .no-sub-clients,
+.no-watchlist-clients, .no-doubt-clients,
+.no-expired-clients {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px; /* space between cards */
+    padding: 50px 20px;
+    font-family: Arial, sans-serif;
+}
+
+.no-clients-bar, 
+.no-clients-bar1 {
+    width: 100%;
+    max-width: 800px; /* adjust as needed */
+    padding: 50px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    background-color: #ffffff;
+    color:rgb(65, 63, 63);
+}
+
+/* Optional: different background colors for each card */
+.no-clients-bar{
+    background-color: #95ddbb; /* light blue */
+}
+
+.no-clients-bar1 {
+    background-color: #e07cc2; /* light gray */
+}
+
+/* Optional hover effects */
+.no-clients-bar:hover, 
+.no-clients-bar1:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+}
+
+.navbar1 {
+    position:fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000; /* Ensures the navbar stays on top of other elements */
+    /* background-color:#6495ED; */
+    padding: 0.5rem 1rem;
+    color: #fff;
+}
+
+.navbar-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.navbar-brand-text {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.navbar-toggler {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 1rem;
+    cursor: pointer;
+    display: none;
+}
+
+/* Nav Menu */
+.navbar-nav1 {
+    list-style: none;
+    display: flex;
+    gap: 0.8rem;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-item1 {
+    position: relative;
+}
+
+.nav-link-item {
+    text-decoration: none;
+    color: #e0e0e0;
+    font-weight: 500;
+    padding: 0.4rem 0.4rem;
+    border-radius: 0.25rem;
+    transition: background 0.3s, color 0.3s;
+    font-size:0.9rem;
+}
+
+.nav-link-item:hover,
+.nav-link-item.active {
+    background-color: #ffffff;
+    color: #004080;
+}
+
+/* Second bar */
+.second-bar {
+    display: flex;
+    flex-direction:row;
+    justify-content: space-between; */
+    align-items: center;
+    background-color: #e9ecef;
+    padding: 0.2rem 0.7rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top:45px;
+}
+
+.btn-emi {
+    padding: 0.1rem 1.5rem;
+    color: white;
+    border-radius: 3px;
+    text-decoration: none;
+    transition: background 0.3s;
+    font-size:13px;
+}
+
+.btn-emi:hover {
+    background-color: #0056b3;
+}
+
+/* Search container */
+.search-container {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.search-box {
+    width: 200px;
+    /* padding: 0.2rem 0.5rem; */
+    padding: 0.2rem 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 4px 0 0 4px;
+    font-size:13px;
+}
+
+.search-button {
+    /* padding: 0.4rem 0.8rem; */
+    padding: 0.2rem 1.3rem;
+    border: none;
+    background-color:rgb(53, 117, 236);
+    color: white;
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+    font-size:13px;
+}
+
+.search-button:hover {
+    background-color: blue;
+}
+
+/* Exit Button */
+.exit-btn {
+    padding: 0.2rem 1.4rem;
+    background-color: #c74451;
+    color: white;
+    border: none;
+    border-radius: 3px;
+    transition: background 0.3s;
+    font-size:13px;
+}
+
+.exit-btn:hover {
+    background-color: #c82333;
+}
+
+/* Main content */
+.main-content {
+    padding: 2rem 1rem;
+}
+
+.main-container {
+    background-color: #fff;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 1px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Footer */
+.footer {
+    background-color: #f1f1f1;
+    padding: 15px 0;
+    text-align: center;
+    font-size: 0.85rem;
+    width:100%;
+    color: #666;
+    margin-top: 2rem;
+    margin-top: auto; /* Pushes footer to bottom */
+    border-top: 1px solid #e7e7e7;
+}
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+    .navbar-toggler {
+        display: block;
+    }
+
+    .navbar-nav1 {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        background-color: #004080;
+        margin-top: 1rem;
+        padding: 1rem 0;
+    }
+
+    .navbar-nav1.show {
+        display: flex;
+    }
+
+    .nav-link-item {
+        padding: 0.5rem 1rem;
+    }
+
+    .second-bar {
+        flex-direction: column;
+        align-items: flex-start;
+        margin-top: 80px;
+        font-size: 12px;
+    }
+
+    .search-container {
+        /* width: 100%;
+        justify-content: flex-start; */
+        display:none;
+    }
+
+    /* .search-box {
+        width: 100%;
+        margin-bottom: 0.5rem;
+    } */
+
+    .navbar-brand-text {
+    font-size: 0.9rem;
+    
+}
+
+}
+
+/* Ensure the footer doesn't overlap content on very small screens */
+@media (max-width: 576px) {
+    .footer {
+        padding: 10px 0;
+    }
+}

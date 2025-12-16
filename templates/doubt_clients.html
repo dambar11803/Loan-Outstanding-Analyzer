@@ -1,0 +1,141 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Doubt Clients Report{% endblock title %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/doubt_clients.css' %}">
+{% endblock css %}
+
+{% block content %}
+<div class="container">
+
+    {% if not has_doubt_clients %}
+        <div class="no-doubt-clients">
+            <div class="no-clients-bar">
+                No Doubt Clients Found in Any Account Type.
+            </div>
+            <div class="no-clients-bar1">
+                Mostly Good Clients with No Repayment Issues.
+            </div>
+        </div>
+    {% else %}
+    
+    <!-- Summary Table -->
+    <div class="doubt-counts mb-4">
+        <h5 class="text-primary text-decoration-underline mb-5">Account Type Summary</h5>
+        <table class="table table-bordered text-center">
+            <thead>
+                <tr>
+                    <th>Account Type</th>
+                    {% for ac_type, stats in account_stats.items %}
+                        {% if stats.doubt_clients > 0 %}
+                            <th>{{ ac_type }}</th>
+                        {% endif %}
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Total Clients</td>
+                    {% for stats in account_stats.values %}
+                        {% if stats.doubt_clients > 0 %}
+                            <td>{{ stats.total }}</td>
+                        {% endif %}
+                    {% endfor %}
+                </tr>
+                <tr>
+                    <td>Doubt Clients</td>
+                    {% for stats in account_stats.values %}
+                        {% if stats.doubt_clients > 0 %}
+                            <td>{{ stats.doubt_clients }}</td>
+                        {% endif %}
+                    {% endfor %}
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <hr color="grey">
+
+    <!-- Filter Section -->
+    <div class="filter-section py-5">
+        <form method="get" id="acTypeFilter">
+            <div class="row">
+                <div class="col-md-4">
+                    <select class="form-select" id="acTypeSelect" name="ac_type">
+                        <option value="" class="fs-5">All Account Types</option>
+                        {% for ac_type, stats in account_stats.items %}
+                            <option value="{{ ac_type }}" {% if selected_ac_type == ac_type %}selected{% endif %}>
+                                {{ ac_type }} ({{ stats.doubt_clients }} doubtful)
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-2 align-self-end">
+                    <button type="submit" class="btn btn-primary">Filter</button>
+                    {% comment %} <a href="{% url 'doubt_clients' %}" class="btn btn-secondary">Reset</a> {% endcomment %}
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Doubt Clients Table -->
+    <div class="doubt-details">
+        <table class="table table-bordered">
+            <thead class="table-light">
+                <tr>
+                    <th>SN</th>
+                    <th>AcType</th>
+                    <th>Firm Name</th>
+                    <th>Main Code</th>
+                    <th>Limit</th>
+                    <th>Balance</th>
+                    <th>Mobile No.</th>
+                    <th>Due Date</th>
+                    <th>Total Dues</th>
+                    <th>Nominee</th>
+                    <th>Nominee Balance</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for client in clients %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>{{ client.AcType }}</td>
+                        <td>{{ client.FirmName }}</td>
+                        <td>{{ client.MainCode }}</td>
+                        <td>{{ client.Limit }}</td>
+                        <td>{{ client.Balance }}</td>
+                        <td>{{ client.MobileNo }}</td>
+                        <td>{{ client.DueDate }}</td>
+                        <td>{{ client.IntOs }}</td>
+                        <td>{{ client.Nominee }}</td>
+                        <td>{{ client.NBalance }}</td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="11" class="text-center">
+                            No doubtful clients found{% if selected_ac_type %} for account type "{{ selected_ac_type }}"{% endif %}.
+                        </td>
+                    </tr>
+                {% endfor %}
+                {% if clients %}
+                    <tr>
+                        <td colspan="8" class="text-center"><strong>Total Amount</strong></td>
+                        <td><strong>{{ total_intos }}</strong></td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+
+    {% endif %}
+</div>
+
+<script>
+    // Auto-submit on dropdown change
+    document.getElementById('acTypeSelect').addEventListener('change', function() {
+        document.getElementById('acTypeFilter').submit();
+    });
+</script>
+{% endblock content %}

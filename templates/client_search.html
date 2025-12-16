@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}SearchClient {% endblock title %}
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/search_clients.css' %}">
+{% endblock css %}
+
+{% block content %}
+<div class="container mt-4">
+      
+<!-- Search Results -->
+    {% if search_query %}
+    <div class="card">
+        <div class="card-header">
+            <h5 class="mb-0">
+                {% if results %}
+                    Found {{ results_count }} client{{ results_count|pluralize }}
+                {% else %}
+                    No clients found
+                {% endif %}
+                {% if search_query %} {% endif %}
+                out of {{ all_clients_count }} clients
+            </h5>
+        </div>
+        
+        {% if results %}
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-bordered border-primary mb-0">
+                    <thead class="thead-light">
+                        <tr>
+                            <th>SN</th>
+                            <th>Ac Type</th>
+                            <th>Main Code</th>
+                            <th>Firm Name</th>
+                            <th>Limit</th>
+                            <th>Balance</th>
+                            <th>Class</th>
+                            <th>Status</th>
+                            <th>IntOs</th>
+                            {% if results_count > 1 %}
+                                <th>Detail</th>
+                            {% endif %}
+                           
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for client in results %}
+                        <tr>
+                            <td>{{ forloop.counter}}</td>
+                            <td>{{ client.AcType }}</td>
+                            <td>{{ client.MainCode }}</td>
+                            <td>{{ client.FirmName }}</td>
+                            <td>{{ client.Limit }}</td>
+                            <td>{{ client.Balance }}</td>
+                            <td>{{ client.Class }}</td>
+                            <td>{{ client.Status }}</td>
+                            <td>{{ client.IntOs }}</td>
+                            {% if results_count > 1 %}
+                                <td>Detail</td>
+                            {% endif %}
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    <!-- Other Details-->
+    {% if results_count == 1 %}
+        <div class="other-details">
+        <div class="other-detail-text">Other Details</div>
+        {% for client in results %}
+            <table class="table table-bordered border-primary mb-0">
+            <tr>
+                <th>SantionDate</th>
+                <td>{{ client.SantionDate}}</td>
+                <th>DueDate</th>
+                <td>{{ client.DueDate}}</td>
+            </tr>
+            <tr>
+                <th>OpenDate</th>
+                <td>{{ client.OpenDate}}</td>
+                <th>PenalInt</th>
+                <td>{{ client.PenalInt}}</td>
+            </tr>
+            <tr>
+                <th>Pan Number</th>
+                <td>{{ client.PANNumber}}</td>
+                <th>IntOnInt</th>
+                <td>{{ client.IntOnInt}}</td>
+            </tr>
+            <tr>
+                <th>Rate</th>
+                <td>{{ client.Rate}} %</td>
+                <th>Normal Interest</th>
+                <td>{{ client.NormalInt}}</td>
+            </tr>
+            <tr>
+                <th>Nominee Account</th>
+                <td>{{ client.Nominee }}</td>
+                <th>Mobile No.</th>
+                <td>{{ client.MobileNo }}</td>
+            </tr>
+            <tr>
+                <th>Nominee Balance</th>
+                <td>{{ client.NBalance}}</td>
+                <th>TranDate</th>
+                <td>{{ client.TranDate }}</td>
+            </tr>
+           
+
+            </table>
+
+        {% endfor %}
+        
+
+
+    </div>
+
+
+    {% endif %}
+</div>
+
+
+
+{% endblock %}

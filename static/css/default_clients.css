@@ -1,0 +1,196 @@
+/* default_clients.css */
+
+/* Base Styles */
+.default-container {
+    width:1100px;
+    /* padding: 10px 50px; */
+    /* max-width: 1400px; */
+    margin: 0 auto;
+    font-size: 13px;
+}
+
+.title-text {
+    font-size: 20px;
+    color: #2c3e50;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #3498db;
+    color:blue;
+    font-weight: 500;
+}
+
+/* Table Styles */
+.table {
+    width: 100%;
+    margin-bottom: 1rem;
+    background-color: #fff;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+.table thead th {
+    background-color: #3498db;
+    color: white;
+    font-weight: 600;
+    vertical-align: middle;
+    padding: 2px 2px;
+}
+
+.table tbody td {
+    padding: 5px 5px;
+    vertical-align: middle;
+    border-top: 1px solid #dee2e6;
+}
+
+.table-bordered {
+    border: 1px solid #dee2e6;
+}
+
+.table-bordered th,
+.table-bordered td {
+    border: 1px solid #dee2e6;
+}
+
+.border-primary {
+    border-color: #3498db !important;
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* Summary Table Specific */
+.default-clients-counts {
+    margin-bottom: 1.3rem;
+}
+
+.default-clients-counts th {
+    white-space: nowrap;
+}
+
+/* Filter Section */
+.filter-section {
+    background-color: #f8f9fa;
+    padding: 10px;
+    border-radius: 0.25rem;
+    margin-bottom: 10px;
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+.form-label {
+    font-weight: 400;
+    color: #495057;
+    margin-bottom: 0.5rem;
+}
+
+.form-select {
+    padding: 0.5rem 1rem;
+    border-radius: 0.25rem;
+    border: 1px solid #ced4da;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+    font-size: 14px;
+}
+
+.form-select:focus {
+    border-color: #3498db;
+    box-shadow: 0 0 0 0.25rem rgba(52, 152, 219, 0.25);
+}
+
+.btn {
+    padding: 0.5rem 1rem;
+    border-radius: 0.25rem;
+    font-weight: 400;
+    transition: all 0.2s ease-in-out;
+    font-size: 14px;
+}
+
+.btn-primary {
+    background-color: #3498db;
+    border-color: #3498db;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #2980b9;
+    border-color: #2980b9;
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    border-color: #6c757d;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background-color: #5a6268;
+    border-color: #545b62;
+}
+
+/* Clients Table */
+.oklist-details {
+    overflow-x: auto;
+}
+
+.oklist-details table {
+    min-width: 1200px;
+}
+
+/* Highlight important numbers */
+.total-amount-row {
+    font-weight: 400;
+    background-color: #f8f9fa;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 992px) {
+    .filter-section .row {
+        flex-direction: column;
+    }
+    
+    .filter-section .col-md-4,
+    .filter-section .col-md-2 {
+        width: 100%;
+        margin-bottom: 1rem;
+    }
+    
+    .filter-section .align-self-end {
+        align-self: flex-start !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .title-text { 
+        font-size: 1em;
+    }
+    
+    .container {
+        padding: 15px;
+    }
+    
+    .table thead th,
+    .table tbody td {
+        padding: 8px 5px;
+        font-size: 0.9rem;
+    }
+}
+
+/* Hover effects for better interactivity */
+.table tbody tr:hover {
+    background-color: rgba(52, 152, 219, 0.05);
+}
+
+/* Status indicators */
+.status-active {
+    color: #28a745;
+    font-weight: 500;
+}
+
+.status-inactive {
+    color: #dc3545;
+    font-weight: 500;
+}
+
+/* Numeric columns alignment */
+td[data-type="numeric"] {
+    text-align: right;
+    font-family: 'Courier New', monospace;
+}

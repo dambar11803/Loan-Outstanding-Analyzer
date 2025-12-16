@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %} ExpiredData {% endblock title %}
+{% block css %}  <link rel="stylesheet" href="{% static 'css/expired.css' %}">  {% endblock css %}
+
+{% block content %}
+        <div class="container">
+            <h1>Client Classification Summary</h1>
+    
+            {% if class_counts %}
+                <ul>
+                    {% for class_type, count in class_counts.items %}
+                        <li><strong>{{ class_type }}:</strong> {{ count }}</li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>No data available or 'Class' column not found.</p>
+            {% endif %}
+            
+        </div>
+
+      {% endblock content %}
+
+
+
+
+

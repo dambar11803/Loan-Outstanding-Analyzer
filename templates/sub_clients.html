@@ -1,0 +1,148 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Sub Clients{% endblock title %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/sub_clients.css' %}">
+{% endblock css %}
+
+{% block content %}
+<div class="container">
+
+    {% if not has_sub_clients %}
+        <div class="no-sub-clients">
+            <div class="no-clients-bar">
+                No Sub-standard Clients Found in Any Account Type.
+            </div>
+            <div class="no-clients-bar1">
+                Mostly Good Clients with No Repayment Issues.
+            </div>
+        </div>
+    {% else %}
+
+    <!-- Summary Table -->
+    <div class="sub-counts mb-4">
+        <h5 class="text-primary text-decoration-underline">Sub-Clients Summary</h5>
+        <table class="table table-bordered text-center">
+            <thead>
+                <tr>
+                    <th>Account Type</th>
+                    {% for ac_type, stats in account_stats.items %}
+                        {% if stats.sub_clients > 0 %}
+                            <th>{{ ac_type }}</th>
+                        {% endif %}
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Total Clients</td>
+                    {% for stats in account_stats.values %}
+                        {% if stats.sub_clients > 0 %}
+                            <td>{{ stats.total }}</td>
+                        {% endif %}
+                    {% endfor %}
+                </tr>
+                <tr>
+                    <td>Sub-standard Clients</td>
+                    {% for stats in account_stats.values %}
+                        {% if stats.sub_clients > 0 %}
+                            <td>{{ stats.sub_clients }}</td>
+                        {% endif %}
+                    {% endfor %}
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <hr color="grey">
+
+    <!-- Filter Section -->
+    <div class="filter-section">
+        <form method="get" id="acTypeFilter">
+            <div class="row">
+                <div class="col-md-4">
+                    <select class="form-select" id="acTypeSelect" name="ac_type">
+                        <option value="">All Account Types</option>
+                        {% for ac_type, stats in account_stats.items %}
+                            <option value="{{ ac_type }}" {% if selected_ac_type == ac_type %}selected{% endif %}>
+                                {{ ac_type }} ({{ stats.sub_clients }} sub-standard)
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-1 align-self-end">
+                    <button type="submit" class="btn btn-primary">Filter</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Sub-standard Clients Table -->
+    <div class="sub-details">
+        <h5 class="text-primary text-decoration-underline pb-4">
+            Sub-standard Clients
+            {% if selected_ac_type %}
+                (Account Type: {{ selected_ac_type }})
+            {% endif %}
+        </h5>
+
+        <table class="table table-bordered">
+            <thead class="table-light">
+                <tr>
+                    <th>SN</th>
+                    <th>AcType</th>
+                    <th>Firm Name</th>
+                    <th>Main Code</th>
+                    <th>Limit</th>
+                    <th>Balance</th>
+                    <th>Mobile No.</th>
+                    <th>Due Date</th>
+                    <th>Total Dues</th>
+                    <th>Nominee</th>
+                    <th>Nominee Balance</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for client in clients %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>{{ client.AcType }}</td>
+                        <td>{{ client.FirmName }}</td>
+                        <td>{{ client.MainCode }}</td>
+                        <td>{{ client.Limit }}</td>
+                        <td>{{ client.Balance }}</td>
+                        <td>{{ client.MobileNo }}</td>
+                        <td>{{ client.DueDate }}</td>
+                        <td>{{ client.IntOs }}</td>
+                        <td>{{ client.Nominee }}</td>
+                        <td>{{ client.NBalance }}</td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="11" class="text-center">
+                            No sub-standard clients found{% if selected_ac_type %} for account type "{{ selected_ac_type }}"{% endif %}.
+                        </td>
+                    </tr>
+                {% endfor %}
+                {% if clients %}
+                    <tr>
+                        <td colspan="8" class="text-center"><strong>Total Amount:</strong></td>
+                        <td><strong>{{ total_intos }}</strong></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        document.getElementById('acTypeSelect').addEventListener('change', function () {
+            document.getElementById('acTypeFilter').submit();
+        });
+    </script>
+
+    {% endif %}
+</div>
+{% endblock content %}

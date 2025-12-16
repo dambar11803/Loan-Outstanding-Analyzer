@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}EmiCalculate {% endblock title %}
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/emi_calculate.css' %}"> {% endblock css %}
+
+{% block content %}
+<div class="container">
+    <h1>EMI Calculator</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Calculate EMI</button>
+    </form>
+
+    {% if emi_data %}
+        <h2>EMI Summary</h2>
+        <ul>
+            <li><strong>Monthly EMI:</strong> Rs.{{ emi_data.emi }}</li>
+            <li><strong>Total Payment:</strong> Rs.{{ emi_data.total_payment }}</li>
+            <li><strong>Total Interest:</strong> Rs.{{ emi_data.total_interest }}</li>
+            <li><strong>Principal:</strong> Rs.{{ emi_data.principal }}</li>
+        </ul>
+    {% endif %}
+
+    {% if schedule %}
+        <h2>Monthly EMI Schedule</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Month</th>
+                    <th>EMI (₹)</th>
+                    <th>Principal (₹)</th>
+                    <th>Interest (₹)</th>
+                    <th>Remaining Balance (₹)</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in schedule %}
+                <tr>
+                    <td>{{ row.month }}</td>
+                    <td>{{ row.emi }}</td>
+                    <td>{{ row.principal_payment }}</td>
+                    <td>{{ row.interest_payment }}</td>
+                    <td>{{ row.remaining_balance }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+   
+{% endblock content %}

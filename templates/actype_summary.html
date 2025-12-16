@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %} datalist {% endblock title %}
+
+{% block content %}
+    <div class="container">
+        <h2>Data List</h2>
+
+        <table class="table table-bordered border-primary">
+            <thead>
+                <tr>
+                    <th>S. N</th>
+                    <th>AcType</th>
+                    <th>GOOD</th>
+                    <th>WATCHLIST</th>
+                    <th>SUB</th>
+                    <th>BAD</th>
+                    <th>WATCH_LIST</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in summary_data %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ item.AcType }}</td>
+                    <td>{{ item.GOOD }}</td>
+                    <td>{{ item.WATCHLIST }}</td>
+                    <td>{{ item.SUB }}</td>
+                    <td>{{ item.BAD }}</td>
+                    <td>{{ item.WATCH_LIST }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        
+    </div>
+{% endblock content %}
+
+

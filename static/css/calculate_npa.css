@@ -1,0 +1,25 @@
+
+.title-text{
+    color:black;
+    /* font-size: 15px; */
+    text-decoration: underline;
+    text-underline-offset: 5px;
+    margin-bottom: 5px;
+}
+
+.table-bordered th{
+    font-weight: bolder;
+}
+.table-bordered td, .table-bordered th{
+    font-size:14px;
+}
+
+table{
+    max-width:800px;
+}
+
+.table {
+    margin: 0 auto;
+    max-width: 800;
+    
+}

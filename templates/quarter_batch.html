@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Quarter Batch{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/quarter_batch.css' %}">
+{% endblock css %}
+
+{% block content %}
+<div class="container batch-container">
+  <div class="quarter-text">Batch Generator</div>
+  <hr color="grey">
+
+  <!-- AcType Filter Buttons -->
+  <div class="btn-group mb-4">
+    {% for ac in unique_ac_types %}
+      <a href="?ac_type={{ ac }}" class="btn btn-sm {% if selected_ac_type == ac %}btn-primary{% else %}btn-outline-primary{% endif %}">
+        {{ ac }}
+      </a>
+    {% endfor %}
+
+    <!-- Export Excel Button -->
+    <form method="get" action="{% url 'export_quarter_batch' %}" class="d-inline ms-2">
+      {% if selected_ac_type %}
+        <input type="hidden" name="ac_type" value="{{ selected_ac_type }}">
+      {% endif %}
+      <button type="submit" class="btn btn-success">Export Excel</button>
+    </form>
+  </div>
+
+  <!-- Clients Table -->
+  <table class="table table-bordered">
+    <thead>
+      <tr>
+        <th>SN</th>
+        <th>MainCode</th>
+        <th>FirmName</th>
+        <th>Limit</th>
+        <th>Balance</th>
+        <th>Available Limit</th>
+        <th>Nominee</th>
+        <th>Nominee Balance</th>
+        <th>IntOs</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% if clients %}
+        {% for client in clients %}
+          <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ client.MainCode }}</td>
+            <td>{{ client.FirmName }}</td>
+            <td>{{ client.Limit }}</td>
+            <td>-{{ client.Balance }}</td>
+            <td>{{ client.excess_limit }}</td>
+            <td>{{ client.Nominee }}</td>
+            <td>{{ client.NBalance }}</td>
+            <td>{{ client.IntOs }}</td>
+          </tr>
+        {% endfor %}
+      {% else %}
+        <tr>
+          <td colspan="9" class="text-center">No clients found for this AcType.</td>
+        </tr>
+      {% endif %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

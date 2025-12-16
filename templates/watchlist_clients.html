@@ -1,0 +1,134 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Watchlist Report{% endblock title %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/watchlist_clients.css' %}">
+{% endblock css %}
+
+{% block content %}
+<div class="container">
+
+    {% if total_watchlist_clients == 0 %}
+        <div class="no-watchlist-clients">
+            <div class="no-clients-bar">
+                No Watchlist Clients Found in Any Account Type.
+            </div>
+            <div class="no-clients-bar1">
+                All Clients are Performing Well.
+            </div>
+        </div>
+    {% else %}
+
+    <div class="watlist-summary summary-title text-primary text-decoration-underline mb-3">
+        Watchlist Clients Summary
+    </div>
+
+    <div class="watchlist-counts">
+        <table class="table table-bordered text-center py-4">
+            <thead>
+                <tr>
+                    <th>Account Type</th>
+                    {% for ac_type, stats in filtered_account_stats.items %}
+                        <th>{{ ac_type }}</th>
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Total Clients</td>
+                    {% for ac_type, stats in filtered_account_stats.items %}
+                        <td>{{ stats.total }}</td>
+                    {% endfor %}
+                </tr>
+                <tr>
+                    <td>Watchlist Clients</td>
+                    {% for ac_type, stats in filtered_account_stats.items %}
+                        <td>{{ stats.watchlist }}</td>
+                    {% endfor %}
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Filter Section with Dropdown -->
+    <div class="filter-section py-5">
+        <form method="get" id="acTypeFilter">
+            <div class="row">
+                <div class="col-md-4">
+                    <select class="form-select" id="acTypeSelect" name="ac_type">
+                        <option value="">All Account Types</option>
+                        {% for ac_type, count in ac_type_counts.items %}
+                        <option value="{{ ac_type }}" {% if selected_ac_type == ac_type %} selected {% endif %}>
+                            {{ ac_type }} ({{ count }})
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-2 align-self-end">
+                    <button type="submit" class="btn btn-primary">Filter</button>
+                  
+                </div>
+            </div>
+        </form>
+    </div>
+    <hr color="grey">
+
+    <!-- Clients Table -->
+    <div class="watchlist-details">
+        <table class="table table-bordered border-primary">
+            <thead>
+                <tr>
+                    <th>SN</th>
+                    <th>AcType</th>
+                    <th>FirmName</th>
+                    <th>MainCode</th>
+                    <th>Limit</th>
+                    <th>Balance</th>
+                    <th>Mobile No.</th>
+                    <th>DueDate</th>
+                    <th>Nominee</th>
+                    <th>Nominee Balance</th>
+                    <th>TotalDues</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for client in clients %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ client.AcType }}</td>
+                    <td>{{ client.FirmName }}</td>
+                    <td>{{ client.MainCode }}</td>
+                    <td>{{ client.Limit }}</td>
+                    <td>{{ client.Balance }}</td>
+                    <td>{{ client.MobileNo }}</td>
+                    <td>{{ client.DueDate }}</td>
+                    <td>{{ client.Nominee }}</td>
+                    <td>{{ client.NBalance }}</td>
+                    <td>{{ client.IntOs }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="11" class="text-center text-danger fw-bold py-3">
+                        No clients found{% if selected_ac_type %} for account type <strong>{{ selected_ac_type }}</strong>{% endif %}.
+                    </td>
+                </tr>
+                {% endfor %}
+                <tr>
+                    <td colspan="10" class="text-center fw-bold">Total Amount</td>
+                    <td><strong>{{ total_intos }}</strong></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    {% endif %}
+</div>
+
+<script>
+    document.getElementById('acTypeSelect').addEventListener('change', function () {
+        document.getElementById('acTypeFilter').submit();
+    });
+</script>
+{% endblock content %}

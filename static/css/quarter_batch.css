@@ -1,0 +1,97 @@
+/* General Styles */
+
+.quarter-text {
+    margin-bottom: 18px;
+    font-weight: bold;
+    /* color: #333; */
+    color:rgb(211, 22, 54);
+    font-size: 21px;
+    color: rgb(212, 85, 85);
+}
+
+
+/* Filter Button Group */
+
+.btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+}
+
+.btn-group .btn {
+    max-width: 150px;
+    max-height: 30px;
+}
+
+
+/* Highlight selected ac_type button */
+
+.btn.btn-primary {
+    font-weight: bold;
+    background-color: #0069d9;
+    border-color: #0062cc;
+}
+
+
+/* Table Styles */
+
+.table {
+    width: 100%;
+    margin: 0 auto;
+    background-color: #f9f9f9;
+}
+
+.table thead th {
+    background-color:grey;
+    color: white;
+    font-size:15px;
+    /* vertical-align: middle; */
+}
+
+.table td,
+.table th {
+    /* text-align: center; */
+    /* vertical-align: middle; */
+    padding: 3px;
+    border-color: #dee2e6;
+    font-size: 13px;
+}
+
+
+/* Responsive Table for Mobile Devices */
+
+@media screen and (max-width: 768px) {
+    table thead {
+        display: none;
+    }
+    table tbody tr {
+        display: block;
+        margin-bottom: 10px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        padding: 10px;
+    }
+    table tbody td {
+        display: flex;
+        justify-content: space-between;
+        text-align: left;
+        padding: 8px 0;
+    }
+    table tbody td::before {
+        content: attr(data-label);
+        font-weight: bold;
+        color: #555;
+        width: 50%;
+    }
+}
+
+
+/* Excel Button Styling */
+
+form button[type="submit"].btn-success {
+    margin-left: auto;
+    margin-right: auto;
+    display: block;
+    font-weight: 500;
+}

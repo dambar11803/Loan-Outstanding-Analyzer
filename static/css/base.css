@@ -1,0 +1,177 @@
+/* ===============================
+   GLOBAL
+================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  background-color: #f4f6f9;
+  color: #212529;
+}
+
+/* ===============================
+   PRIMARY NAVBAR
+================================ */
+.navbar1 {
+  background-color: #0d6efd;
+  padding: 10px 16px;
+}
+
+.navbar-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.navbar-brand-text {
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 1.1rem;
+}
+
+/* Toggle button (mobile) */
+.navbar-toggler {
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: #fff;
+  cursor: pointer;
+  display: none;
+}
+
+/* Menu */
+.navbar-nav1 {
+  list-style: none;
+  display: flex;
+  gap: 14px;
+}
+
+.nav-item1 a {
+  color: #e9ecef;
+  text-decoration: none;
+  font-size: 0.95rem;
+  padding: 4px 6px;
+}
+
+.nav-item1 a:hover,
+.nav-item1 a.active {
+  color: #fff;
+  border-bottom: 2px solid #fff;
+}
+
+/* ===============================
+   SECOND BAR
+================================ */
+.second-bar {
+  background: #ffffff;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid #dee2e6;
+}
+
+.emi-btn {
+  padding: 6px 12px;
+  border-radius: 4px;
+}
+
+.btn-emi {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+/* Search */
+.search-container form {
+  display: flex;
+  gap: 6px;
+}
+
+.search-box {
+  padding: 6px 10px;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  width: 220px;
+}
+
+.search-button {
+  padding: 6px 12px;
+  border: none;
+  color: #fff;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Exit */
+.exit-btn {
+  background: #dc3545;
+  color: #fff;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* ===============================
+   MAIN CONTENT
+================================ */
+.main-content {
+  padding: 20px;
+  min-height: calc(100vh - 170px);
+}
+
+.main-container {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 6px;
+  box-shadow: 0 0 5px rgba(0,0,0,0.05);
+}
+
+/* ===============================
+   FOOTER
+================================ */
+.footer {
+  background: #ffffff;
+  text-align: center;
+  padding: 10px;
+  border-top: 1px solid #dee2e6;
+  font-size: 0.85rem;
+  color: #6c757d;
+}
+
+/* ===============================
+   RESPONSIVE
+================================ */
+@media (max-width: 768px) {
+  .navbar-toggler {
+    display: block;
+  }
+
+  .navbar-nav1 {
+    width: 100%;
+    flex-direction: column;
+    margin-top: 10px;
+    display: none;
+  }
+
+  .navbar-nav1.show {
+    display: flex;
+  }
+
+  .second-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-box {
+    width: 100%;
+  }
+}

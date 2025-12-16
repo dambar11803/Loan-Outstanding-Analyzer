@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %} NPA Report {% endblock title %}
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/calculate_npa.css' %}">
+{% endblock css %}
+
+{% block content %}
+<div class="container text-center">
+    <h4 class="title-text text-start mb-5 text-primary">NPA Classification Report</h4>
+
+            <table class="table table-bordered border-primary">
+            <thead>
+                <tr class="table-primary">
+                    <th>S.N</th>
+                    <th>Class</th>
+                    <th>Total Loan Outstanding</th>
+                    <th>Provision Rate</th>
+                    <th>Provisioned Amount</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for cls, stats in class_summary.items %}
+                <tr>
+                    <td class="strong">{{ forloop.counter}}</td>
+                    <td>{{ cls }}</td>
+                    <td>{{ stats.balance }}</td>
+                    <td>{{ stats.provision }}</td>
+                    <td>{{ stats.npa }}</td>
+                </tr>
+                {% endfor %}
+                <tr>
+                    <td colspan="2" class="fw-bold">Total</td> <td class="fw-bold">{{ total_outstanding }}</td> <td></td> <td class="fw-bold">{{ npa_outstanding }}</td>
+                </tr>
+                <tr>
+                    <td colspan="5"></td>
+                </tr>
+                <tr class="font-weight-bold table-primary">
+                    <td colspan="4"><strong>Total NPA %</strong></td>
+
+                    <td><strong>{{ npa_percent }}%</strong></td>
+                </tr>
+            </tbody>
+        </table>
+
+</div>
+{% endblock content %}

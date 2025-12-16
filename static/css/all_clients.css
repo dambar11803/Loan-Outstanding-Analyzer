@@ -1,0 +1,78 @@
+/* Container and Typography */
+.container {
+    width:1200px;
+    background-color: #f9f9f9;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.title-actype {
+    font-size: 22px;
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+/* Table styling */
+.table-wrapper {
+    overflow-x: auto;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    background-color: #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.table1, .table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.table1 th, .table1 td,
+.table th, .table td {
+    padding: 10px;
+    border: 1px solid #ddd;
+    text-align: center;
+    vertical-align: middle;
+}
+
+/* Header colors */
+.table1 thead th, .table thead th {
+    background-color: #2c3e50;
+    color: #fff;
+    font-weight: bold;
+}
+
+/* Zebra striping */
+.table-striped tbody tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+/* Dropdown filter styling */
+form {
+    margin: 20px 0;
+}
+
+select {
+    padding: 6px 10px;
+    font-size: 13px;
+    border-radius: 5px;
+    border: 1px solid #999;
+    background-color: #fff;
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+    .title-actype {
+        font-size: 14px;
+        text-align: center;
+    }
+
+    table th, table td {
+        font-size: 12px;
+        padding: 6px;
+    }
+
+    form {
+        text-align: center;
+    }
+}

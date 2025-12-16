@@ -1,0 +1,117 @@
+/* Container padding */
+
+.container {
+    /* padding: 10px 15px; */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
+/* Section Titles */
+
+h5 {
+    font-weight: 600;
+    color: #343a40;
+    margin-top: 1.5rem;
+}
+
+
+/* Summary Table */
+
+.doubt-counts table {
+    background-color: #ffffff;
+    border-collapse: collapse;
+}
+
+.doubt-counts th,
+.doubt-counts td {
+    padding: 0.6rem 0.9rem;
+    border: 1px solid #dee2e6;
+    vertical-align: middle;
+    font-size: 14px;
+}
+
+.doubt-counts thead {
+    background-color: #f8f9fa;
+    color: #212529;
+    font-weight: 600;
+}
+
+
+/* Hover effect */
+
+.table tbody tr:hover {
+    background-color: #f2f6ff;
+}
+
+
+/* Filter Section */
+
+.filter-section {
+    margin: 2rem 0;
+    padding: 1rem;
+    background-color: #f0f2f5;
+    border-left: 5px solid #0d6efd;
+    border-radius: 5px;
+    font-size: 13px;
+}
+
+.filter-section .form-label {
+    font-weight: 500;
+    margin-bottom: 0.3rem;
+    font-size: 13px;
+}
+
+
+/* Filter buttons */
+
+.btn-primary,
+.btn-secondary {
+    width: 100%;
+    margin-top: 0.6rem;
+}
+
+@media (min-width: 768px) {
+    .btn-primary,
+    .btn-secondary {
+        width: auto;
+        margin-top: 0;
+    }
+}
+
+
+/* Doubt Client Table */
+
+.doubt-details table {
+    font-size: 0.9rem;
+    margin-top: 1.5rem;
+}
+
+.doubt-details th,
+.doubt-details td {
+    padding: 0.6rem;
+    border: 1px solid #dee2e6;
+}
+
+.doubt-details thead {
+    background-color: #e2e3e5;
+}
+
+.doubt-details td strong {
+    color: #000;
+}
+
+
+/* Total row */
+
+.doubt-details tbody tr:last-child td {
+    font-weight: bold;
+    background-color: #f1f3f5;
+}
+
+
+/* Empty row styling */
+
+.table .text-center {
+    color: #888;
+    font-style: italic;
+}

@@ -1,0 +1,193 @@
+/* ok_clients.css */
+
+/* Base Styles */
+.good-container {
+    
+    margin: 0 auto; 
+    width:1150px;
+    margin:0 auto;
+}
+
+/* Typography */
+.title-actype {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+}
+    
+/* Table Content Width */
+/* Make the table adjust to content width */
+table {
+    table-layout: auto; /* Let the table resize based on content */
+    width: 100%; /* Optional: makes the table span the full width of its container */
+}
+
+/* Target the 'Firm Name' column */
+table th:nth-child(2), /* If Firm Name is the second column */
+table td:nth-child(2) {
+    white-space: nowrap; /* Prevent wrapping of text */
+    padding-right: 10px; /* Optional: adds spacing on the right side of the cell */
+}
+
+/* Table Containers */
+.table-container, .oklist-details {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    overflow-x: auto;
+    margin-bottom: 2rem;
+}
+
+/* Tables */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.table th {
+    background-color: #3498db;
+    color: white;
+    padding: 10px 8px;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+}
+
+.table td {
+    padding: 5px 5px;
+    border-bottom: 1px solid #e0e0e0;
+    vertical-align: middle;
+}
+
+.table-bordered {
+    border: 1px solid #dee2e6;
+}
+
+.table-bordered th,
+.table-bordered td {
+    border: 1px solid #dee2e6;
+}
+
+/* Zebra Striping for Readability */
+.table tbody tr:nth-child(even) {
+    background-color: #f8f9fa;
+}
+
+/* Hover Effect */
+.table tbody tr:hover {
+    background-color: #f1f7fd;
+    transition: background-color 0.2s ease;
+}
+
+/* Status Column Highlight */
+.table td:nth-child(9) {
+    font-weight: 600;
+}
+
+/* Filter Section */
+.filter-section {
+    background: #f8f9fa;
+    border-radius: 6px;
+    padding: 15px;
+    margin-bottom: 2rem;
+    font-size:12px;
+}
+
+.form-label {
+    font-weight: 500;
+    color: #495057;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.form-select {
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    border: 1px solid #ced4da;
+    width: 100%;
+}
+
+/* Buttons */
+.btn {
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-primary {
+    background-color: #3498db;
+    border: 1px solid #3498db;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #2980b9;
+    border-color: #2980b9;
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    border: 1px solid #6c757d;
+    color: white;
+    margin-left: 0.5rem;
+}
+
+.btn-secondary:hover {
+    background-color: #5a6268;
+    border-color: #545b62;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .title-actype {
+        font-size: 1.5rem;
+    }
+    
+    .filter-section .row {
+        flex-direction: column;
+    }
+    
+    .filter-section .col-md-4,
+    .filter-section .col-md-2 {
+        width: 100%;
+        margin-bottom: 1rem;
+    }
+    
+    .filter-section .col-md-2 {
+        display: flex;
+        gap: 0.5rem;
+    }
+    
+    .table th, 
+    .table td {
+        padding: 8px 5px;
+        font-size: 0.8rem;
+    }
+}
+
+/* Empty State */
+.text-center {
+    text-align: center;
+    padding: 2rem;
+    color: #6c757d;
+}
+
+/* Total Row Highlight */
+.table tbody tr:last-child {
+    background-color: #e8f4fc;
+    font-weight: 600;
+}
+
+/* Border-primary Table Special Styling */
+.border-primary {
+    border-color: #3498db !important;
+}
+
+.border-primary th {
+    background-color: #3498db;
+    color: white;
+}

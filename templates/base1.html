@@ -1,0 +1,108 @@
+<!doctype html>
+{% load static %}
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}LoanReport{% endblock title %}</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+  <link rel="stylesheet" href="{% static 'css/base.css' %}" />
+  {% block css %}{% endblock css %}
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg bg-primary sticky-top shadow-sm" style="z-index: 1030;">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">LOAN OUTSTANDING REPORT</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link nav-link-item" id="nav-dashboard" href="{% url 'dashboard' %}">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-item" href="{% url 'all_clients' %}">Total</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-item" href="{% url 'ok_clients' %}">Good</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-item" href="{% url 'expired_clients' %}">Expired</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-item" href="{% url 'watchlist_clients' %}">Watchlist</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-item" href="{% url 'doubt_clients' %}">Doubt</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-item" href="{% url 'sub_clients' %}">Sub</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-item" href="{% url 'badlist_clients' %}">Badlist</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-item" href="{% url 'default_clients' %}">Default</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-item" href="{% url 'calculate_npa' %}">NPA</a></li>
+          <li class="nav-item"><a class="nav-link nav-link-item" href="{% url 'quarter_batch' %}">Batch</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Exit Button Section -->
+  
+  <div class="second-bar bg-light py-2 px-3 d-flex justify-content-end gap-3">
+    <div class="emi-btn">
+    <a href="{% url 'emi_view' %}" class="btn-emi btn btn-succes">Emi</a>
+  </div>
+    <form action="{% url 'clear_session' %}" method="post">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-primary">Upload New Data | Exit</button>
+    </form>
+  </div>
+
+  <!-- Main Content -->
+  <main class="flex-grow-1 container my-4">
+    {% block content %}
+    {% endblock content %}
+  </main>
+
+  <!-- Sticky Footer -->
+  <footer class="footer bg-primary text-white py-3 mt-auto">
+    <div class="text-center">
+      <small>&copy; 2025 Loan Outstanding Report Analyzer | Developed by Dambar Chamling</small>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"></script>
+
+  <!-- Active Nav Item Highlight Script -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const navLinks = document.querySelectorAll(".nav-link-item");
+      const currentPath = window.location.pathname;
+      let matched = false;
+
+      navLinks.forEach(link => {
+        const linkPath = link.getAttribute("href");
+        if (linkPath === currentPath) {
+          link.classList.add("active", "text-decoration-underline");
+          matched = true;
+        }
+
+        link.addEventListener("click", function () {
+          navLinks.forEach(l => l.classList.remove("active", "text-decoration-underline"));
+          this.classList.add("active", "text-decoration-underline");
+        });
+      });
+
+      if (!matched) {
+        const dashboard = document.getElementById("nav-dashboard");
+        if (dashboard) {
+          dashboard.classList.add("active", "text-decoration-underline");
+        }
+      }
+    });
+  </script>
+
+  {% block scripts %}{% endblock %}
+</body>
+
+</html>

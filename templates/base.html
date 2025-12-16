@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}LoanReport{% endblock %}</title>
+  <meta name="description" content="Loan Outstanding Report Analyzer">
+  
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="{% static 'css/base.css' %}">
+  {% block css %}{% endblock %}
+</head>
+
+<body>
+  <!-- Navigation -->
+  <nav class="navbar1 bg-primary" aria-label="Main navigation">
+    <div class="navbar-container">
+      <a class="navbar-brand-text" href="{% url 'dashboard' %}" aria-label="Loan Outstanding">LOAN OUTSTANDING</a>
+      
+      <button class="navbar-toggler" id="navbarToggle" aria-expanded="false" aria-label="Toggle navigation">
+        ☰
+      </button>
+
+      <ul class="navbar-nav1" id="navbarNav1">
+        <li class="nav-item1"><a class="nav-link-item" id="nav-dashboard" href="{% url 'dashboard' %}">Dashboard</a></li>
+        <li class="nav-item1"><a class="nav-link-item" href="{% url 'all_clients' %}">Clients</a></li>
+        <li class="nav-item1"><a class="nav-link-item" href="{% url 'ok_clients' %}">Good</a></li>
+        <li class="nav-item1"><a class="nav-link-item" href="{% url 'expired_clients' %}">Expired</a></li>
+        <li class="nav-item1"><a class="nav-link-item" href="{% url 'watchlist_clients' %}">Watchlist</a></li>
+        <li class="nav-item1"><a class="nav-link-item" href="{% url 'doubt_clients' %}">Doubt</a></li>
+        <li class="nav-item1"><a class="nav-link-item" href="{% url 'sub_clients' %}">Sub</a></li>
+        <li class="nav-item1"><a class="nav-link-item" href="{% url 'badlist_clients' %}">Badlist</a></li>
+        <li class="nav-item1"><a class="nav-link-item" href="{% url 'default_clients' %}">Default</a></li>
+        <li class="nav-item1"><a class="nav-link-item" href="{% url 'calculate_npa' %}">NPA</a></li>
+        <li class="nav-item1"><a class="nav-link-item" href="{% url 'quarter_batch' %}">Batch</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Secondary Navigation Bar -->
+  <div class="second-bar">
+    <div class="emi-btn bg-success">
+      <a href="#" class="btn-emi">Emi</a>
+    </div>
+    
+    <!-- Search Form -->
+    <div class="search-container">
+      <form action="{% url 'client_search' %}" method="GET" role="search">
+        <input type="text" name="q" class="search-box" placeholder="Enter Name/Account No." 
+               aria-label="Search clients">
+        <button type="submit" class="search-button bg-success" aria-label="Submit search">Search</button>
+      </form>
+    </div>
+    
+    <!-- Session Control -->
+    <form action="{% url 'clear_session' %}" method="post">
+      {% csrf_token %}
+      <button type="submit" class="exit-btn">Upload | Exit</button>
+    </form>
+  </div>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    {% block content %}
+    <div class="main-container">
+      <!-- Default content can go here -->
+    </div>
+    {% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo">
+    <div>
+      <small>&copy; 2025 Loan Outstanding Report Analyzer | Developed by Dambar Chamling</small>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" 
+          integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" 
+          crossorigin="anonymous"></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      // Mobile menu toggle
+      const navbarToggle = document.getElementById("navbarToggle");
+      const navbarNav = document.getElementById("navbarNav1");
+      
+      if (navbarToggle && navbarNav) {
+        navbarToggle.addEventListener("click", function() {
+          const isExpanded = this.getAttribute('aria-expanded') === 'true';
+          navbarNav.classList.toggle("show");
+          this.setAttribute('aria-expanded', !isExpanded);
+        });
+      }
+      
+      // Active link highlighting
+      const navLinks = document.querySelectorAll(".nav-link-item");
+      const currentPath = window.location.pathname;
+      let activeLinkFound = false;
+
+      navLinks.forEach(link => {
+        const linkPath = link.getAttribute("href");
+        
+        // Check if current path matches link path
+        if (currentPath.startsWith(linkPath)) {
+          link.classList.add("active");
+          activeLinkFound = true;
+        }
+
+        // Add click handler for mobile menu
+        link.addEventListener("click", function() {
+          navLinks.forEach(l => l.classList.remove("active"));
+          this.classList.add("active");
+          
+          // Collapse mobile menu after selection
+          if (navbarNav.classList.contains("show")) {
+            navbarNav.classList.remove("show");
+            navbarToggle.setAttribute('aria-expanded', 'false');
+          }
+        });
+      });
+
+      // Default to dashboard if no active link found
+      if (!activeLinkFound && currentPath === '/') {
+        const dashboardLink = document.getElementById("nav-dashboard");
+        if (dashboardLink) dashboardLink.classList.add("active");
+      }
+    });
+  </script>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>

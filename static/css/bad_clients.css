@@ -1,0 +1,101 @@
+
+
+.badlist-container {
+    padding: 1.5rem 5rem;
+    background-color: #f8f9fa;
+}
+
+/* No Bad Clients Message */
+.no-clients {
+    font-size: 1.5rem;
+    font-weight: 500;
+    padding:30px 30px;
+    background-color: #e9f7ef;
+    border: 1px solid #b5e6c5;
+    color: #2e7d32;
+    margin-bottom: 2rem;
+    border-radius: 0.5rem;
+    width:100%;
+    height:100vh
+}
+
+/* Summary Table Section */
+.expired-counts {
+    margin-bottom: 2rem;
+}
+
+.expired-counts h4 {
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    text-decoration: underline;
+    color: #0d6efd;
+}
+
+/* Filter Section */
+.filter-section {
+    margin-bottom: 2rem;
+}
+
+.filter-section select {
+    font-size: 0.95rem;
+    padding: 0.5rem;
+}
+
+/* Table Styling */
+table.table {
+    background-color: white;
+    font-size: 0.9rem;
+    border-collapse: collapse;
+}
+
+table.table thead th {
+    background-color: #007bff;
+    color: white;
+    vertical-align: middle;
+}
+
+table.table tbody tr:hover {
+    background-color: #f1f1f1;
+}
+
+table.table td, 
+table.table th {
+    vertical-align: middle;
+    padding: 0.6rem;
+}
+
+/* Responsive Table Scroll */
+.expired-details {
+    overflow-x: auto;
+}
+
+/* Total Row Highlight */
+.expired-details tbody tr:last-child {
+    background-color: #d1e7dd;
+    font-weight: 600;
+}
+
+/* Media Query for Small Screens */
+@media (max-width: 768px) {
+    .badlist-container {
+        padding: 1rem;
+    }
+
+    .filter-section .row {
+        flex-direction: column;
+    }
+
+    .filter-section .col-md-4,
+    .filter-section .col-md-2 {
+        width: 100%;
+        margin-bottom: 0.75rem;
+    }
+
+    table.table thead {
+        font-size: 0.8rem;
+    }
+
+    table.table tbody td {
+        font-size: 0.8rem;
+    }
+}
