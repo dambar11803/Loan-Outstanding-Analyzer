@@ -2,32 +2,61 @@
 {% load static %}
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="{% static 'css/index.css' %}">
-    <title>upload_excel</title>
+  <!-- META -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Loan Outstanding Report Analyzer">
+  <title>LoanReport</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="{% static 'css/index.css' %}">
 </head>
+
 <body>
-    <div class="upload-excel">
-        <div class="upload-title">Upload Loan Outstanding Report</div>
-        <div class="upload-form">
-            <form method="post" enctype="multipart/form-data">
-                {% csrf_token %}
-                {{ form.non_field_errors }}
 
-                <div class="mb-3">
-                    <!-- Removed the label tag -->
-                    {{ form.file }}
-                    {% if form.file.errors %}
-                        <div class="text-danger small">
-                            {{ form.file.errors }}
-                        </div>
-                    {% endif %}
-                </div>
-
-                <button type="submit" class="btn btn-primary">Upload</button>
-            </form>
-        </div>
+  <!-- NAVBAR -->
+  <nav class="navbar1" aria-label="Main navigation">
+    <div class="navbar-container">
+      <a href="{% url 'dashboard' %}" class="navbar-brand-text" aria-label="Loan Outstanding">
+        LOAN OUTSTANDING Report Analyzer
+      </a>
     </div>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="upload-excel">
+    <div class="upload-card">
+      <h1 class="upload-title">Upload Loan Outstanding Report</h1>
+
+      <form class="upload-form" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+
+        <div class="form-group">
+          <label class="form-label" for="id_file">Select Excel file</label>
+
+          {{ form.file }}
+
+          {% if form.file.errors %}
+            <div class="field-error">
+              {{ form.file.errors }}
+            </div>
+          {% endif %}
+        </div>
+
+        <button type="submit" class="btn-primary">
+          Upload
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer" role="contentinfo">
+    <small>
+      &copy; 2025 Loan Outstanding Report Analyzer | Developed by Dambar Rai (11803)
+    </small>
+  </footer>
+
 </body>
 </html>

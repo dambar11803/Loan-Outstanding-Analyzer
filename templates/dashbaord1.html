@@ -1,0 +1,301 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Loan Portfolio{% endblock title %}
+
+{% block css %}
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+{% endblock css %}
+
+{% block content %}
+<div class="container dashboard-content">
+    <div class="dashboard-header text-center my-4">
+        <div class="text-start title-text text-danger">Loan Portfolio</div>
+    </div>
+
+    <!-- First Row -->
+    <div class="row mb-4">
+        <div class="col">
+            <div class="metric-card total">
+                <div class="metric-title">Total Clients</div>
+                <div class="metric-value">{{ total_clients }}</div>
+                <div class="metric-title">Outstanding</div>
+                <div class="metric-value">{{ total_balance|floatformat:2 }}</div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="metric-card expired">
+                <div class="metric-title">Expired Clients</div>
+                <div class="metric-value">{{ expired_clients }}</div>
+                <div class="metric-title">Outstanding</div>
+                <div class="metric-value">{{ expired_balance|floatformat:2 }}</div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="metric-card good">
+                <div class="metric-title">Good Clients</div>
+                <div class="metric-value">{{ good_clients }}</div>
+                <div class="metric-title">Outstanding</div>
+                <div class="metric-value">{{ good_balance|floatformat:2 }}</div>
+            </div>
+        </div>
+        <div class="col">
+            <div class="metric-card bad">
+                <div class="metric-title">Bad Clients</div>
+                <div class="metric-value">{{ bad_clients }}</div>
+                <div class="metric-title">Outstanding</div>
+                <div class="metric-value">{{ bad_balance|floatformat:2 }}</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Second Row -->
+    <div class="row mb-4">
+        <div class="col">
+            <div class="metric-card watchlist">
+                <div class="metric-title">Watchlist</div>
+                <div class="metric-value">{{ watchlist_clients }}</div>
+                <div class="metric-title">Outstanding</div>
+                <div class="metric-value">{{ watchlist_balance|floatformat:2 }}</div>
+            </div>
+        </div>
+        {% if sub_clients %}
+        <div class="col">
+            <div class="metric-card substandard">
+                <div class="metric-title">Substandard</div>
+                <div class="metric-value">{{ sub_clients }}</div>
+                <div class="metric-title">Outstanding</div>
+                <div class="metric-value">{{ sub_balance|floatformat:2 }}</div>
+            </div>
+        </div>
+        {% endif %}
+        {% if doubt_clients %}
+        <div class="col">
+            <div class="metric-card doubtful">
+                <div class="metric-title">Doubtful</div>
+                <div class="metric-value">{{ doubt_clients }}</div>
+                <div class="metric-title">Outstanding</div>
+                <div class="metric-value">{{ doubt_balance|floatformat:2 }}</div>
+            </div>
+        </div>
+        {% endif %}
+        <div class="col">
+            <div class="metric-card npa">
+                <div class="metric-title">NPA Percentage</div>
+                <div class="metric-value">{{ npa_percent }}%</div>
+                <div class="metric-title">NPA Balance</div>
+                <div class="metric-value">{{ npa_balance|floatformat:2 }}</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Section -->
+    <div class="row mt-5">
+        <div class="col-md-6 mb-4">
+            <div class="card p-3 shadow-sm">
+                <h5 class="text-center mb-3 sub-title">Client Distribution by Account Type</h5>
+                <canvas id="acTypePieChart" height="210"></canvas>
+            </div>
+        </div>
+
+        {% if expired_by_ac_type %}
+        <div class="col-md-6 mb-4">
+            <div class="card p-3 shadow-sm">
+                <h5 class="text-center mb-3 sub-title">Expired Clients by Account Type</h5>
+                <canvas id="expiredChart" height="250"></canvas>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Additional Bar Charts -->
+    <div class="row mt-4">
+        {% if watchlist_by_ac_type %}
+        <div class="col-md-6 mb-4">
+            <div class="card p-3 shadow-sm">
+                <h5 class="text-center mb-3 sub-title">Watchlist Clients</h5>
+                <canvas id="watchlistChart" height="250"></canvas>
+            </div>
+        </div>
+        {% endif %}
+
+        {% if bad_by_ac_type %}
+        <div class="col-md-6 mb-4">
+            <div class="card p-3 shadow-sm">
+                <h5 class="text-center mb-3 sub-title">Bad Clients</h5>
+                <canvas id="badChart" height="250"></canvas>
+            </div>
+        </div>
+        {% endif %}
+
+        {% if substandard_by_ac_type %}
+        <div class="col-md-6 mb-4">
+            <div class="card p-3 shadow-sm">
+                <h5 class="text-center mb-3 sub-title">Substandard Clients</h5>
+                <canvas id="subChart" height="250"></canvas>
+            </div>
+        </div>
+        {% endif %}
+
+        {% if doubtful_by_ac_type %}
+        <div class="col-md-6 mb-4">
+            <div class="card p-3 shadow-sm">
+                <h5 class="text-center mb-3 sub-title">Doubtful Clients</h5>
+                <canvas id="doubtChart" height="250"></canvas>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Chart.js CDN -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- Chart Scripts -->
+<script>
+    // Pie Chart: Account Type Distribution
+    const acTypeCounts = {{ ac_type_counts|default_if_none:"{}"|safe }};
+    const pieLabels = Object.keys(acTypeCounts);
+    const pieData = Object.values(acTypeCounts);
+
+    const pieCtx = document.getElementById('acTypePieChart').getContext('2d');
+    new Chart(pieCtx, {
+        type: 'pie',
+        data: {
+            labels: pieLabels,
+            datasets: [{
+                data: pieData,
+                backgroundColor: pieLabels.map((_, i) => `hsl(${(i * 360) / pieLabels.length}, 70%, 60%)`),
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { position: 'right' },
+                tooltip: {
+                    callbacks: {
+                        label: function (context) {
+                            const total = pieData.reduce((sum, val) => sum + val, 0);
+                            const value = context.parsed;
+                            const percentage = total ? ((value / total) * 100).toFixed(2) : 0;
+                            return `${context.label}: ${value} (${percentage}%)`;
+                        }
+                    }
+                }
+            }
+        }
+    });
+
+    {% if expired_by_ac_type %}
+    const expiredData = {{ expired_by_ac_type|safe }};
+    const expiredLabels = Object.keys(expiredData);
+    const expiredValues = Object.values(expiredData);
+    new Chart(document.getElementById('expiredChart').getContext('2d'), {
+        type: 'doughnut',
+        data: {
+            labels: expiredLabels,
+            datasets: [{
+                data: expiredValues,
+                backgroundColor: expiredLabels.map((_, i) => `hsl(${(i * 360) / expiredLabels.length}, 70%, 50%)`),
+                borderWidth: 1
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { position: 'right' },
+                tooltip: {
+                    callbacks: {
+                        label: function (context) {
+                            const total = expiredValues.reduce((a, b) => a + b, 0);
+                            const value = context.parsed;
+                            const percent = total ? ((value / total) * 100).toFixed(2) : 0;
+                            return `${context.label}: ${value} (${percent}%)`;
+                        }
+                    }
+                }
+            }
+        }
+    });
+    {% endif %}
+
+    {% if watchlist_by_ac_type %}
+    new Chart(document.getElementById('watchlistChart').getContext('2d'), {
+        type: 'bar',
+        data: {
+            labels: Object.keys({{ watchlist_by_ac_type|safe }}),
+            datasets: [{
+                label: 'Watchlist Clients',
+                data: Object.values({{ watchlist_by_ac_type|safe }}),
+                backgroundColor: '#ffc107'
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: { legend: { display: false }},
+            scales: { y: { beginAtZero: true } }
+        }
+    });
+    {% endif %}
+
+    {% if bad_by_ac_type %}
+    new Chart(document.getElementById('badChart').getContext('2d'), {
+        type: 'bar',
+        data: {
+            labels: Object.keys({{ bad_by_ac_type|safe }}),
+            datasets: [{
+                label: 'Bad Clients',
+                data: Object.values({{ bad_by_ac_type|safe }}),
+                backgroundColor: '#dc3545'
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: { legend: { display: false }},
+            scales: { y: { beginAtZero: true } }
+        }
+    });
+    {% endif %}
+
+    {% if substandard_by_ac_type %}
+    new Chart(document.getElementById('subChart').getContext('2d'), {
+        type: 'bar',
+        data: {
+            labels: Object.keys({{ substandard_by_ac_type|safe }}),
+            datasets: [{
+                label: 'Substandard Clients',
+                data: Object.values({{ substandard_by_ac_type|safe }}),
+                backgroundColor: '#6c757d'
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: { legend: { display: false }},
+            scales: { y: { beginAtZero: true } }
+        }
+    });
+    {% endif %}
+
+    {% if doubtful_by_ac_type %}
+    new Chart(document.getElementById('doubtChart').getContext('2d'), {
+        type: 'bar',
+        data: {
+            labels: Object.keys({{ doubtful_by_ac_type|safe }}),
+            datasets: [{
+                label: 'Doubtful Clients',
+                data: Object.values({{ doubtful_by_ac_type|safe }}),
+                backgroundColor: '#6610f2'
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: { legend: { display: false }},
+            scales: { y: { beginAtZero: true } }
+        }
+    });
+    {% endif %}
+</script>
+{% endblock content %}

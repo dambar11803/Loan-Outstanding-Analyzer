@@ -1,75 +1,202 @@
-/* css/index.css */
-
-body {
-    margin: 0;
-    padding: 0;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(to right, #f0f4f8, #d9e2ec);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
+/* ============================================================
+   BASE
+============================================================ */
+:root{
+  --primary: #0d6efd;
+  --primary-dark: #0b5ed7;
+  --text: #0f172a;
+  --muted: #64748b;
+  --bg: #f6f8fc;
+  --card: #ffffff;
+  --border: rgba(15, 23, 42, 0.12);
+  --shadow: 0 18px 45px rgba(2, 6, 23, 0.10);
+  --radius: 16px;
 }
 
-.upload-excel {
-    background-color: #ffffff;
-    padding: 2rem 3rem;
-    border-radius: 12px;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
-    max-width: 500px;
-    width: 90%;
-    text-align: center;
+*{ box-sizing: border-box; }
+html, body{ height: 100%; }
+
+body{
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+  color: var(--text);
+  background: var(--bg);
 }
 
-.upload-title {
-    font-size: 1.5rem;
-    font-weight: 500;
-    color: grey;
-    margin-bottom: 1.5rem;
+/* ============================================================
+   NAVBAR
+============================================================ */
+.navbar1{
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--primary);
+  box-shadow: 0 10px 25px rgba(13, 110, 253, 0.25);
 }
 
-.upload-form form {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
+.navbar-container{
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
 }
 
-.upload-form input[type="file"] {
-    border: 1px solid #ccc;
-    padding: 0.5rem;
-    border-radius: 8px;
-    font-size: 1rem;
-    background-color: #f9f9f9;
-    transition: border-color 0.3s ease;
+.navbar-brand-text{
+  color: #fff;
+  text-decoration: none;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  font-size: 18px;
+  line-height: 1.2;
 }
 
-.upload-form input[type="file"]:hover {
-    border-color: #007bff;
+.navbar-brand-text:focus-visible{
+  outline: 3px solid rgba(255,255,255,.75);
+  outline-offset: 4px;
+  border-radius: 10px;
 }
 
-.upload-form button {
-    padding: 0.75rem 1rem;
-    font-size: 1rem;
-    color: #fff;
-    background-color: #007bff;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: background-color 0.3s ease, transform 0.2s ease;
+/* ============================================================
+   MAIN / CARD
+============================================================ */
+.upload-excel{
+  min-height: calc(100vh - 58px);
+  display: grid;
+  place-items: center;
+  padding: 28px 16px 90px;
+  position: relative;
+  overflow: hidden;
 }
 
-.upload-form button:hover {
-    background-color: #0056b3;
-    transform: scale(1.03);
+/* subtle background glow */
+.upload-excel::before{
+  content: "";
+  position: absolute;
+  inset: -200px;
+  background:
+    radial-gradient(600px 260px at 20% 10%, rgba(13,110,253,.18), transparent 60%),
+    radial-gradient(520px 240px at 85% 20%, rgba(99,102,241,.14), transparent 55%),
+    radial-gradient(520px 240px at 50% 95%, rgba(14,165,233,.10), transparent 55%);
+  pointer-events: none;
 }
 
-/* Responsive design */
-@media (max-width: 600px) {
-    .upload-title {
-        font-size: 1.4rem;
-    }
+.upload-card{
+  width: 100%;
+  max-width: 520px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 26px;
+  position: relative;
+  z-index: 1;
+}
 
-    .upload-excel {
-        padding: 1.5rem 2rem;
-    }
+.upload-title{
+  margin: 0 0 18px;
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 0.2px;
+}
+
+/* ============================================================
+   FORM
+============================================================ */
+.upload-form{
+  display: grid;
+  gap: 16px;
+}
+
+.form-group{
+  display: grid;
+  gap: 8px;
+}
+
+.form-label{
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+/* Style Django's default file input */
+input[type="file"]{
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: #fff;
+  font-size: 14px;
+}
+
+input[type="file"]:focus{
+  outline: none;
+  border-color: rgba(13,110,253,.6);
+  box-shadow: 0 0 0 4px rgba(13,110,253,.15);
+}
+
+.field-error{
+  color: #b42318;
+  background: rgba(180, 35, 24, 0.08);
+  border: 1px solid rgba(180, 35, 24, 0.18);
+  padding: 10px 12px;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+/* ============================================================
+   BUTTON (Bootstrap-like)
+============================================================ */
+.btn-primary{
+  appearance: none;
+  border: 0;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 800;
+  padding: 12px 16px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform .12s ease, background .12s ease, box-shadow .12s ease;
+  box-shadow: 0 10px 22px rgba(13, 110, 253, 0.25);
+}
+
+.btn-primary:hover{
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active{
+  transform: translateY(0px);
+  box-shadow: 0 6px 14px rgba(13, 110, 253, 0.22);
+}
+
+.btn-primary:focus-visible{
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(13,110,253,.20), 0 10px 22px rgba(13, 110, 253, 0.25);
+}
+
+/* ============================================================
+   FOOTER
+============================================================ */
+.footer{
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #ffffffcc;
+  backdrop-filter: blur(8px);
+  border-top: 1px solid var(--border);
+  padding: 10px 14px;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+@media (max-width: 480px){
+  .navbar-brand-text{ font-size: 15px; }
+  .upload-card{ padding: 18px; border-radius: 14px; }
+  .upload-title{ font-size: 18px; }
 }

@@ -23,33 +23,32 @@
     
     <!-- Summary Table -->
     <div class="expired-counts mb-4">
-        <h5>Account Type Summary</h5>
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="mb-0">Account Type Summary ({{ filtered_account_stats|length }} types)</h5>
+            <a href="{% url 'export_expired_clients' %}?ac_type={{ selected_ac_type }}" class="btn btn-success">
+                <i class="fas fa-download"></i> Download Excel
+            </a>
+        </div>
         <table class="table table-bordered text-center">
             <thead>
                 <tr>
                     <th>Account Type</th>
-                    {% for ac_type, stats in account_stats.items %}
-                        {% if stats.expired > 0 %}
-                            <th>{{ ac_type }}</th>
-                        {% endif %}
+                    {% for ac_type in filtered_account_stats.keys %}
+                        <th>{{ ac_type }}</th>
                     {% endfor %}
                 </tr>
             </thead>
             <tbody>
                 <tr>
                     <td>Total Clients</td>
-                    {% for stats in account_stats.values %}
-                        {% if stats.expired > 0 %}
-                            <td>{{ stats.total }}</td>
-                        {% endif %}
+                    {% for stats in filtered_account_stats.values %}
+                        <td>{{ stats.total }}</td>
                     {% endfor %}
                 </tr>
                 <tr>
                     <td>Expired Clients</td>
-                    {% for stats in account_stats.values %}
-                        {% if stats.expired > 0 %}
-                            <td>{{ stats.expired }}</td>
-                        {% endif %}
+                    {% for stats in filtered_account_stats.values %}
+                        <td>{{ stats.expired }}</td>
                     {% endfor %}
                 </tr>
             </tbody>
@@ -64,7 +63,7 @@
                     <label for="acTypeSelect" class="form-label">Filter by Account Type:</label>
                     <select class="form-select" id="acTypeSelect" name="ac_type">
                         <option value="">All Account Types</option>
-                        {% for ac_type, stats in account_stats.items %}
+                        {% for ac_type, stats in filtered_account_stats.items %}
                             <option value="{{ ac_type }}" {% if selected_ac_type == ac_type %}selected{% endif %}>
                                 {{ ac_type }} ({{ stats.expired }} expired)
                             </option>
@@ -82,9 +81,9 @@
     <!-- Expired Clients Table -->
     <div class="expired-details">
         <h5>
-            Expired Clients
+            Expired Clients ({{ clients|length }} records)
             {% if selected_ac_type %}
-                (Account Type: {{ selected_ac_type }})
+                - Filtered by: {{ selected_ac_type }}
             {% endif %}
         </h5>
 
@@ -121,15 +120,15 @@
                     </tr>
                 {% empty %}
                     <tr>
-                        <td colspan="10" class="text-center">
+                        <td colspan="11" class="text-center alert alert-warning">
                             No expired clients found{% if selected_ac_type %} for account type "{{ selected_ac_type }}"{% endif %}.
                         </td>
                     </tr>
                 {% endfor %}
 
                 {% if clients %}
-                    <tr>
-                        <td colspan="4" class="text-center"><strong>Total</strong></td>
+                    <tr class="table-secondary fw-bold">
+                        <td colspan="4" class="text-center">Total</td>
                         <td>{{ total_limit }}</td>
                         <td>{{ total_balance }}</td>
                         <td colspan="2"></td>
@@ -145,6 +144,8 @@
     {% endif %}
 </div>
 
+{% endblock content %}
+
 {% block js %}
 <script>
     // Auto-submit on dropdown change
@@ -153,5 +154,3 @@
     });
 </script>
 {% endblock js %}
-
-{% endblock content %}

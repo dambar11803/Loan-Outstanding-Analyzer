@@ -78,6 +78,13 @@
         </form>
     </div>
 
+    <div class="col-md-2">
+        <a href="{% url 'download_sub_clients_excel' %}?ac_type={{ selected_ac_type }}" 
+        class="btn btn-success">
+            <i class="fas fa-download"></i> Download Excel
+        </a>
+    </div>
+
     <!-- Sub-standard Clients Table -->
     <div class="sub-details">
         <h5 class="text-primary text-decoration-underline pb-4">

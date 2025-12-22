@@ -22,5 +22,14 @@ urlpatterns = [
     path('quarter-batch/export/', views.export_quarter_batch, name='export_quarter_batch'),
     path('emi-view/', views.emi_view, name='emi_view'),
     path('clients/search/', views.client_search, name='client_search'),
+
+    #download npa report as excel file
+    path('export-npa-report/', views.export_npa_report, name='export_npa_report'),
+    path('export-expired-clients/', views.export_expired_clients, name='export_expired_clients'),
+    path('watchlist/download-excel/', views.download_watchlist_excel, name='download_watchlist_excel'),
+    path('sub-clients/download-excel/', views.download_sub_clients_excel, name='download_sub_clients_excel'),
+    path('download-bad-excel/', views.download_bad_excel, name='download_bad_excel'),
+    path('download-sub-excel/', views.download_sub_excel, name='download_sub_excel'),
+    path('download-doubt-excel/', views.download_doubt_excel, name='download_doubt_excel'),
     
 ]

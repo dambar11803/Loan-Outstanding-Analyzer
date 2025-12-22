@@ -1,0 +1,299 @@
+/* emi_calculate.css */
+
+/* Main Container */
+.emi-container {
+    max-width: 100%;
+    margin: 1.5rem auto;
+    padding: 0 1rem;
+}
+
+.emi-container .row {
+    margin-bottom: 2rem;
+}
+
+/* EMI Form Section */
+.emi-form-section {
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    padding: 1.5rem;
+    height: 100%;
+}
+
+.emi-form-section h1 {
+    color: #2c3e50;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+    border-bottom: 3px solid #3498db;
+    padding-bottom: 0.4rem;
+}
+
+/* Form Styling */
+.emi-form p {
+    margin-bottom: 1.25rem;
+}
+
+.emi-form label {
+    display: block;
+    font-weight: 500;
+    color: #34495e;
+    margin-bottom: 0.4rem;
+    font-size: 0.85rem;
+}
+
+.emi-form input[type="number"],
+.emi-form input[type="text"],
+.emi-form select {
+    width: 100%;
+    padding: 0.6rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    transition: all 0.3s ease;
+    background-color: #f8f9fa;
+}
+
+.emi-form input[type="number"]:focus,
+.emi-form input[type="text"]:focus,
+.emi-form select:focus {
+    outline: none;
+    border-color: #3498db;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+
+.emi-form .errorlist {
+    list-style: none;
+    padding: 0;
+    margin: 0.4rem 0 0 0;
+    color: #e74c3c;
+    font-size: 0.75rem;
+}
+
+/* Form Actions */
+.form-actions {
+    margin-top: 1.5rem;
+    text-align: center;
+}
+
+.btn-calculate {
+    background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+    color: white;
+    padding: 0.75rem 2.5rem;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(52, 152, 219, 0.3);
+}
+
+.btn-calculate:hover {
+    background: linear-gradient(135deg, #2980b9 0%, #21618c 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(52, 152, 219, 0.4);
+}
+
+.btn-calculate:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(52, 152, 219, 0.3);
+}
+
+/* EMI Summary Section */
+.emi-summary-section {
+    height: 100%;
+}
+
+.emi-summary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 8px;
+    padding: 1.5rem;
+    color: white;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+    height: 100%;
+}
+
+.emi-summary h2 {
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+    text-align: center;
+}
+
+.summary-table {
+    background: white;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.summary-table .table {
+    margin-bottom: 0;
+    font-size: 0.875rem;
+}
+
+.summary-table th {
+    background-color: #f8f9fa;
+    color: #2c3e50;
+    font-weight: 600;
+    padding: 0.75rem;
+    width: 50%;
+    border-right: 2px solid #e0e0e0;
+    font-size: 0.85rem;
+}
+
+.summary-table td {
+    color: #27ae60;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 0.75rem;
+}
+
+/* EMI Schedule Section */
+.emi-schedule-section {
+    margin-bottom: 2rem;
+}
+
+.emi-schedule {
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    padding: 1.5rem;
+}
+
+.emi-schedule h2 {
+    color: #2c3e50;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1.25rem;
+    border-bottom: 3px solid #27ae60;
+    padding-bottom: 0.4rem;
+}
+
+.schedule-table {
+    overflow-x: auto;
+}
+
+.schedule-table .table {
+    margin-bottom: 0;
+    font-size: 0.875rem;
+}
+
+.schedule-table thead {
+    background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+    color: white;
+}
+
+.schedule-table thead th {
+    padding: 0.75rem;
+    font-weight: 600;
+    border: none;
+    text-align: center;
+    font-size: 0.85rem;
+}
+
+.schedule-table tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+.schedule-table tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+.schedule-table tbody td {
+    padding: 0.65rem;
+    text-align: center;
+    vertical-align: middle;
+    color: #34495e;
+    font-size: 0.813rem;
+}
+
+.schedule-table tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+/* Responsive Design */
+@media (max-width: 991px) {
+    .emi-container .col-5 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+    .emi-container .col-1 {
+        display: none;
+    }
+
+    .emi-form-section,
+    .emi-summary-section {
+        margin-bottom: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .emi-container {
+        padding: 0 0.5rem;
+        margin: 1rem auto;
+    }
+
+    .emi-form-section,
+    .emi-summary,
+    .emi-schedule {
+        padding: 1.25rem;
+    }
+
+    .emi-form-section h1,
+    .emi-summary h2,
+    .emi-schedule h2 {
+        font-size: 1.35rem;
+    }
+
+    .btn-calculate {
+        width: 100%;
+        padding: 0.7rem 2rem;
+        font-size: 0.9rem;
+    }
+
+    .summary-table th,
+    .summary-table td {
+        padding: 0.65rem;
+        font-size: 0.813rem;
+    }
+
+    .summary-table td {
+        font-size: 0.938rem;
+    }
+
+    .schedule-table {
+        font-size: 0.813rem;
+    }
+
+    .schedule-table thead th,
+    .schedule-table tbody td {
+        padding: 0.55rem 0.4rem;
+        font-size: 0.75rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .emi-form-section h1,
+    .emi-summary h2,
+    .emi-schedule h2 {
+        font-size: 1.25rem;
+    }
+
+    .summary-table td {
+        font-size: 0.875rem;
+    }
+
+    .schedule-table {
+        font-size: 0.75rem;
+    }
+
+    .schedule-table thead th,
+    .schedule-table tbody td {
+        padding: 0.5rem 0.3rem;
+    }
+}
