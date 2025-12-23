@@ -66,21 +66,18 @@
                         {% endfor %}
                     </select>
                 </div>
-                <div class="col-md-2 align-self-end">
+                <div class="col-md-4 align-self-end">
                     <button type="submit" class="btn btn-primary">Filter</button>
+                    <a href="{% url 'download_watchlist_excel' %}?ac_type={{ selected_ac_type }}" 
+                    class="btn btn-success">
+                        <i class="fa-solid fa-download"></i> Excel
+                    </a>
                   
                 </div>
             </div>
         </form>
     </div>
 
-    <!--Download Watchlist Button-->
-    <div class="col-md-2">
-        <a href="{% url 'download_watchlist_excel' %}?ac_type={{ selected_ac_type }}" 
-        class="btn btn-success">
-            <i class="fas fa-download"></i> Download Excel
-        </a>
-    </div>
     <hr color="grey">
 
     <!-- Clients Table -->

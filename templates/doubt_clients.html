@@ -22,7 +22,7 @@
     {% else %}
     
     <!-- Summary Table -->
-    <div class="doubt-counts mb-4">
+    <div class="doubt-counts mb-3">
         <h5 class="text-primary text-decoration-underline mb-5">Account Type Summary</h5>
         <table class="table table-bordered text-center">
             <thead>
@@ -71,18 +71,16 @@
                         {% endfor %}
                     </select>
                 </div>
-                <div class="col-md-2 align-self-end">
+                <div class="col-md-4 align-self-end">
                     <button type="submit" class="btn btn-primary">Filter</button>
                     {% comment %} <a href="{% url 'doubt_clients' %}" class="btn btn-secondary">Reset</a> {% endcomment %}
+                    <a href="{% url 'download_doubt_excel' %}" class="btn btn-success">
+                        <i class="fa-solid fa-download"></i> Excel
+                    </a>
                 </div>
             </div>
         </form>
     </div>
-
-    <!-- Download DOUBT Clients -->
-    <a href="{% url 'download_doubt_excel' %}" class="btn btn-warning">
-        <i class="fas fa-download"></i> Download DOUBT Report
-    </a>
 
     <!-- Doubt Clients Table -->
     <div class="doubt-details">

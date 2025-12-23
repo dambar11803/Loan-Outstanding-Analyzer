@@ -72,18 +72,16 @@
                         {% endfor %}
                     </select>
                 </div>
-                <div class="col-md-2 align-self-end">
+                <div class="col-md-4 align-self-end">
                     <button type="submit" class="btn btn-primary">Filter</button>
                     {% comment %} <a href="?" class="btn btn-secondary">Reset</a> {% endcomment %}
+                    <a href="{% url 'download_bad_excel' %}" class="btn btn-success">
+                        <i class="fa-solid fa-download"></i> Excel
+                    </a>
                 </div>
             </div>
         </form>
     </div>
-
-    <!-- Download BAD Clients -->
-    <a href="{% url 'download_bad_excel' %}" class="btn btn-danger">
-        <i class="fas fa-download"></i> Download BAD Report
-    </a>
 
     <!-- Clients Table -->
     <div class="expired-details">
